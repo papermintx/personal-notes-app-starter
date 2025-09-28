@@ -3,6 +3,7 @@ import {useNavigate, useParams } from "react-router-dom";
 import { getNote, deleteNote, archiveNote, unarchiveNote, type Note } from "../utils/local-data.js";
 import { FaArchive, FaRegTrashAlt } from "react-icons/fa";
 import { FaRegFolderOpen } from "react-icons/fa6";
+import {showFormattedDate} from "../utils";
 
 export const DetailPage = () => {
     const { id } = useParams();
@@ -47,7 +48,7 @@ export const DetailPage = () => {
     return (
         <div className="detail-page">
             <h1 className="detail-page__title">{note.title}</h1>
-            <p className="detail-page__createdAt">{note.createdAt}</p>
+            <p className="detail-page__createdAt">{showFormattedDate(note.createdAt)}</p>
             <div className="detail-page__body">{note.body}</div>
 
             <div className="detail-page__action">

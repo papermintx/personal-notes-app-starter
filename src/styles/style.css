@@ -5,26 +5,38 @@
   --primary-variant: #3700B3;
   --secondary: #03DAC6;
   --background: #121212;
-  --surface: #121212;
+  --surface: #1E1E1E;
   --error: #CF6679;
   --warning: #F39C12;
   --on-background: #FFFFFF;
   --on-background-grey: #c7c7c7;
   --on-surface: #FFFFFF;
+  --border-color: #333333;
 }
 
 [data-theme="light"] {
-  --background: #DDDDDD;
-  --suface: #FFFFFF;
-  --on-background: #333333;
-  --on-background-grey: #6d6d6d;
-  --on-surface: #333333;
+  --primary: #6200EE;
+  --primary-variant: #3700B3;
+  --secondary: #018786;
+  --background: #FFFFFF;
+  --surface: #FFFFFF;
+  --error: #B00020;
+  --warning: #FF6F00;
+  --on-background: #000000;
+  --on-background-grey: #666666;
+  --on-surface: #000000;
+  --border-color: #E0E0E0;
 }
 
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
+}
+
+/* Smooth transitions for theme changes */
+*, *::before, *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 a {
@@ -40,7 +52,6 @@ body {
   color: var(--on-background);
   background-color: var(--background);
   min-height: 100vh;
-  transition: all ease-in-out 0.5s;
 }
 
 header {
@@ -48,7 +59,7 @@ header {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  border-bottom: 1px solid var(--on-background);
+  border-bottom: 1px solid var(--border-color);
 }
 
 header h1 {
@@ -88,8 +99,9 @@ main {
 .note-item {
   padding: 16px;
   border-radius: 8px;
-  border: 1px solid var(--on-background);
-  border-top: 5px solid;
+  border: 1px solid var(--border-color);
+  border-top: 5px solid var(--primary);
+  background-color: var(--surface);
 }
 
 .note-item__title {
@@ -113,6 +125,7 @@ main {
   display: -webkit-box;
   text-overflow: ellipsis;
   -webkit-line-clamp: 6;
+  line-clamp: 6;
   -webkit-box-orient: vertical;
 }
 
@@ -206,12 +219,18 @@ main {
 .search-bar input {
   margin: 16px 0;
   font-family: 'Inter', sans-serif;
-  background-color: transparent;
-  border: 1px solid var(--on-background);
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   padding: 8px;
   width: 100%;
   color: var(--on-background);
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .search-bar input::placeholder {
@@ -220,16 +239,32 @@ main {
 
 .toggle-theme, .toggle-locale {
   background-color: transparent;
-  border: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
   cursor: pointer;
   color: var(--on-background);
   display: flex;
   align-items: center;
-  margin: 0 16px;
+  justify-content: center;
+  margin: 0 8px;
+  padding: 8px;
+  transition: all 0.3s ease;
+}
+
+.toggle-theme:hover, .toggle-locale:hover {
+  background-color: var(--surface);
+  border-color: var(--primary);
+}
+
+.toggle-theme:focus, .toggle-locale:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .toggle-theme {
-  font-size: 36px;
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
 }
 
 .toggle-locale {
@@ -253,10 +288,15 @@ main {
   display: block;
   width: 100%;
   padding: 8px;
-  background-color: transparent;
+  background-color: var(--surface);
   border-radius: 8px;
-  border: 3px solid var(--on-background);
+  border: 3px solid var(--border-color);
   color: var(--on-background)
+}
+
+.input-login input:focus, .input-register input:focus {
+  outline: none;
+  border-color: var(--primary);
 }
 
 .input-login button, .input-register button {
