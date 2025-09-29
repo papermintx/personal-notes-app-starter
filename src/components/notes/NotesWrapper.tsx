@@ -25,7 +25,7 @@ export const NotesWrapper: React.FC<NotesWrapperProps> = ({
   emptyMessage 
 }) => {
   if (loading) {
-    return <Loading size="medium" variant="dots" />;
+    return <Loading />;
   }
 
   if (error) {

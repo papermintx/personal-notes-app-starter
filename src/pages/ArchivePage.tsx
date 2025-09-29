@@ -25,7 +25,7 @@ export const ArchivePage = () => {
 
     // Show loading state
     if (loading) {
-        return <Loading size="medium" variant="dots" message={t('loading')} />;
+        return <Loading message={t('loading')} />;
     }
 
     // Show error state

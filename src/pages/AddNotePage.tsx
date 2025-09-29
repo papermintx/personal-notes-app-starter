@@ -29,7 +29,7 @@ export const AddNotePage = () => {
     };
 
     if (isSubmitting) {
-        return <Loading size="large" variant="default" message={`${t('loading')}...`} />;
+        return <Loading message={`${t('loading')}...`} />;
     }
 
     return (

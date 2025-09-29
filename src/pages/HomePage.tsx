@@ -20,7 +20,6 @@ export const HomePage = () => {
     const { t } = useLanguage();
     const navigate = useNavigate();
     
-    // Use network data with loading state
     const { data: activeNotes, loading, error, refetch } = useNetworkData<Note[]>(
         getActiveNotes,
         []
@@ -32,7 +31,7 @@ export const HomePage = () => {
 
     // Show loading state
     if (loading) {
-        return <Loading size="medium" variant="pulse" message={t('loading')} />;
+        return <Loading />;
     }
 
     // Show error state
