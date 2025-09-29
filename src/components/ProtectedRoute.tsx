@@ -1,6 +1,7 @@
 import React from 'react';
 // @ts-ignore
-import { useAuth } from '../contexts/AuthContext.jsx';
+import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -12,6 +13,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   fallback 
 }) => {
   const { isAuthenticated, isLoading } = useAuth();
+  const { t } = useLanguage();
 
   if (isLoading) {
     return (
@@ -22,7 +24,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
         minHeight: '200px',
         color: 'var(--on-background)' 
       }}>
-        <div>Loading...</div>
+        <div>{t('loading')}</div>
       </div>
     );
   }
@@ -37,9 +39,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
       }}>
         {fallback || (
           <>
-            <h2 className="text-2xl font-bold mb-4">Authentication Required</h2>
+            <h2 className="text-2xl font-bold mb-4">{t('authenticationRequired')}</h2>
             <p style={{ color: 'var(--on-background-grey)', marginBottom: '2rem' }}>
-              You need to be logged in to access this page.
+              {t('loginRequired')}
             </p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
               <a 
@@ -53,7 +55,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
                   fontWeight: 'bold'
                 }}
               >
-                Login
+                {t('login')}
               </a>
               <a 
                 href="/register" 
@@ -67,7 +69,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
                   border: '2px solid var(--primary)'
                 }}
               >
-                Register
+                {t('register')}
               </a>
             </div>
           </>

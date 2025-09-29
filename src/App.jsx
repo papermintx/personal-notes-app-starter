@@ -1,23 +1,26 @@
-import React from 'react';
 import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {HomePage} from "./pages/HomePage.js";
 import {DetailPage} from "./pages/DetailPage.js";
 import {ArchivePage} from "./pages/ArchivePage.tsx";
-import {Navigation} from "./pages/Navigation.js";
+import {Navigation} from "./pages/Navigation.tsx";
 import {AddNotePage} from "./pages/AddNotePage.js";
 import {LoginPage} from "./pages/LoginPage";
 import {RegisterPage} from "./pages/RegisterPage";
-import {ThemeProvider} from "./contexts/ThemeContext";
+import {SettingsPage} from "./pages/SettingsPage.tsx";
+import {ThemeProvider} from "./contexts/ThemeContext.tsx";
+import {LanguageProvider, useLanguage} from "./contexts/LanguageContext.tsx";
 // @ts-ignore
-import {AuthProvider} from "./contexts/AuthContext.jsx";
-import {ProtectedRoute} from "./components/ProtectedRoute";
+import {AuthProvider} from "./contexts/AuthContext.tsx";
+import {ProtectedRoute} from "./components/layout";
 
-
-function App() {
+// Main App component that uses language context
+function AppContent() {
+  const { t } = useLanguage();
+  
   return (
     <div className="app-container">
-        <header className={""}>
-            <h1 className={"text-3xl font-bold"}>Aplikasi Catatan</h1>
+        <header>
+            <h1 className="text-3xl font-semibold">{t('appTitle')}</h1>
             <Navigation/>
         </header>
         <main>
@@ -25,6 +28,7 @@ function App() {
                 {/* Public routes */}
                 <Route path={"/login"} element={<LoginPage/>}/>
                 <Route path={"/register"} element={<RegisterPage/>}/>
+                <Route path={"/settings"} element={<SettingsPage />}/>
                 
                 {/* Protected routes */}
                 <Route path={"/"} element={
@@ -60,9 +64,11 @@ export const AppWrapper = () => {
     return (
         <BrowserRouter>
             <ThemeProvider>
-                <AuthProvider>
-                    <App/>
-                </AuthProvider>
+                <LanguageProvider>
+                    <AuthProvider>
+                        <AppContent/>
+                    </AuthProvider>
+                </LanguageProvider>
             </ThemeProvider>
         </BrowserRouter>
     )

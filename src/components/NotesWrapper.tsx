@@ -3,6 +3,7 @@ import {useNavigate, useSearchParams} from "react-router-dom";
 import {Note} from "../utils/local-data";
 import {SearchBar} from "./SearchBar";
 import {NoteList} from "./NoteList";
+import { useLanguage } from "../contexts/LanguageContext";
 
 interface NotesWrapperProps {
     notes: Note[];
@@ -10,6 +11,7 @@ interface NotesWrapperProps {
 }
 
 export const NotesWrapper = ({ notes, title }: NotesWrapperProps) => {
+    const { t } = useLanguage();
     const navigate = useNavigate();
     const [searchParam, setSearchParam] = useSearchParams();
     const defaultKeyword = searchParam.get("keyword") || "";
@@ -29,7 +31,7 @@ export const NotesWrapper = ({ notes, title }: NotesWrapperProps) => {
     return (
         <div>
             <h3 className={"homepage__title"}>{title}</h3>
-            <SearchBar keyword={defaultKeyword} onSearch={onCKeywordChangeHandler} />
+            <SearchBar keyword={defaultKeyword} onSearch={onCKeywordChangeHandler} placeholder={t('searchNotes')} />
             <NoteList onClick={navigateToDetailPage} notes={filteredNotes} />
         </div>
     );

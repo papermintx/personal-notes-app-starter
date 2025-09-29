@@ -1,9 +1,19 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 // @ts-ignore
-import { useAuth } from '../contexts/AuthContext.jsx';
+import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext.js';
+import { 
+  AuthContainer, 
+  AuthForm, 
+  FormField, 
+  AuthMessage, 
+  AuthButton, 
+  AuthFooter 
+} from '../components/auth';
 
 export const LoginPage: React.FC = () => {
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -29,61 +39,55 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="auth-container" style={{ maxWidth: '400px', margin: '2rem auto', padding: '2rem' }}>
-      <h1 className="text-3xl font-bold text-center mb-8">Login</h1>
-      
+    <AuthContainer 
+      title={t('login')} 
+      subtitle={t('loginSubtitle') || 'Welcome back! Please sign in to your account'}
+    >
       {message && (
-        <div className="mb-4 p-3 rounded" style={{ 
-          backgroundColor: 'var(--error)', 
-          color: 'var(--background)',
-          textAlign: 'center' 
-        }}>
-          {message}
-        </div>
+        <AuthMessage 
+          message={message} 
+          type="error" 
+        />
       )}
 
-      <form onSubmit={handleSubmit}>
-        <div className="input-login">
-          <label htmlFor="email">Email:</label>
-          <input
-            type="email"
-            id="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            disabled={isLoading}
-            placeholder="Enter your email"
-          />
-        </div>
+      <AuthForm onSubmit={handleSubmit}>
+        <FormField
+          id="email"
+          label={t('email')}
+          type="email"
+          value={email}
+          onChange={setEmail}
+          placeholder={t('enterEmail')}
+          required
+          disabled={isLoading}
+        />
 
-        <div className="input-login">
-          <label htmlFor="password">Password:</label>
-          <input
-            type="password"
-            id="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            disabled={isLoading}
-            placeholder="Enter your password"
-          />
-        </div>
+        <FormField
+          id="password"
+          label={t('password')}
+          type="password"
+          value={password}
+          onChange={setPassword}
+          placeholder={t('enterPassword')}
+          required
+          disabled={isLoading}
+        />
 
-        <div className="input-login">
-          <button type="submit" disabled={isLoading}>
-            {isLoading ? 'Logging in...' : 'Login'}
-          </button>
-        </div>
-      </form>
+        <AuthButton
+          type="submit"
+          loading={isLoading}
+          disabled={isLoading}
+          variant="primary"
+        >
+          {t('login')}
+        </AuthButton>
+      </AuthForm>
 
-      <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-        <p style={{ color: 'var(--on-background-grey)' }}>
-          Don't have an account?{' '}
-          <Link to="/register" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>
-            Register here
-          </Link>
-        </p>
-      </div>
-    </div>
+      <AuthFooter
+        text={t('dontHaveAccount') || "Don't have an account?"}
+        linkText={t('registerHere')}
+        linkTo="/register"
+      />
+    </AuthContainer>
   );
 };

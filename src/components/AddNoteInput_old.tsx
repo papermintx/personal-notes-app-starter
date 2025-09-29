@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { FaCheck } from 'react-icons/fa';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface AddNoteInputProps {
     onAddNote: (note: { title: string, body: string }) => void;
 }
 
 export const AddNoteInput = ({ onAddNote }: AddNoteInputProps) => {
+    const { t } = useLanguage();
     const [title, setTitle] = useState<string>('');
     const [body, setBody] = useState<string>('');
 
@@ -29,19 +31,19 @@ export const AddNoteInput = ({ onAddNote }: AddNoteInputProps) => {
                 <input
                     className="add-new-page__input__title"
                     type="text"
-                    placeholder="Catatan rahasia"
+                    placeholder={t('noteTitlePlaceholder')}
                     value={title}
                     onChange={onTitleChangeHandler}
                 />
                 <textarea
                     className="add-new-page__input__body"
-                    placeholder="Tuliskan catatan Anda..."
+                    placeholder={t('noteInputPlaceholder')}
                     value={body}
                     onChange={onBodyChangeHandler}
                 />
             </div>
             <div className="add-new-page__action">
-                <button className="action" onClick={onSaveHandler} title="Simpan">
+                <button className="action" onClick={onSaveHandler} title={t('save')}>
                     <FaCheck />
                 </button>
             </div>

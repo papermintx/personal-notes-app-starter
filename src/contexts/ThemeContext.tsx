@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Theme, ThemeContextType, ThemeProviderProps } from '../types/theme';
+import type { Theme, ThemeContextType, ThemeProviderProps } from '../types/theme';
 
-export { Theme, ThemeContextType } from '../types/theme';
+export type { Theme, ThemeContextType, ThemeProviderProps } from '../types/theme';
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
